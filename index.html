@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CEMSAD 02 Ixtapan del Oro – Presentación en Audio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&display=swap');
+
+  :root {
+    --verde: #1a5c3a;
+    --verde-claro: #e8f4ed;
+    --verde-medio: #2d8653;
+    --dorado: #c9952a;
+    --dorado-claro: #fdf6e3;
+    --texto: #1a1a1a;
+    --gris: #666;
+    --borde: #d4e8db;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: linear-gradient(160deg, #f0f7f2 0%, #fdf9f0 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 8px 40px rgba(26,92,58,0.12), 0 2px 8px rgba(0,0,0,0.06);
+    max-width: 720px;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .header {
+    background: linear-gradient(135deg, #1a5c3a 0%, #2d8653 60%, #3aa366 100%);
+    padding: 2.5rem 2.5rem 2rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -30px;
+    width: 250px; height: 250px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .escudo {
+    font-size: 3rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 0.4rem;
+  }
+
+  .header p {
+    font-size: 0.95rem;
+    opacity: 0.85;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .body {
+    padding: 2rem 2.5rem 2.5rem;
+  }
+
+  .progress-section {
+    margin-bottom: 1.5rem;
+  }
+
+  .time-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--gris);
+    margin-bottom: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .progress-bar-wrap {
+    width: 100%;
+    height: 6px;
+    background: var(--borde);
+    border-radius: 3px;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--verde), var(--verde-medio));
+    border-radius: 3px;
+    width: 0%;
+    transition: width 0.3s linear;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .btn {
+    border: none;
+    cursor: pointer;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .btn:active { transform: scale(0.94); }
+
+  .btn-skip {
+    width: 44px; height: 44px;
+    background: var(--verde-claro);
+    color: var(--verde);
+    font-size: 1.1rem;
+  }
+
+  .btn-play {
+    width: 64px; height: 64px;
+    background: linear-gradient(135deg, var(--verde), var(--verde-medio));
+    color: white;
+    font-size: 1.6rem;
+    box-shadow: 0 4px 16px rgba(26,92,58,0.35);
+  }
+
+  .btn-play:hover { box-shadow: 0 6px 20px rgba(26,92,58,0.45); }
+
+  .speed-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .speed-label {
+    font-size: 0.78rem;
+    color: var(--gris);
+    margin-right: 4px;
+  }
+
+  .speed-btn {
+    border: 1px solid var(--borde);
+    background: white;
+    color: var(--verde);
+    font-size: 0.78rem;
+    font-family: inherit;
+    padding: 4px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-weight: 400;
+  }
+
+  .speed-btn.active, .speed-btn:hover {
+    background: var(--verde);
+    color: white;
+    border-color: var(--verde);
+  }
+
+  .transcript-box {
+    background: var(--verde-claro);
+    border-left: 3px solid var(--verde-medio);
+    border-radius: 0 12px 12px 0;
+    padding: 1.25rem 1.5rem;
+    max-height: 220px;
+    overflow-y: auto;
+    margin-bottom: 1.25rem;
+  }
+
+  .transcript-box p {
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: #2a2a2a;
+    font-weight: 300;
+  }
+
+  .transcript-box p span {
+    background: rgba(201,149,42,0.25);
+    border-radius: 3px;
+    padding: 0 2px;
+    transition: background 0.3s;
+  }
+
+  .status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--gris);
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--borde);
+  }
+
+  .status-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--gris);
+    display: inline-block;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+
+  .status-dot.active {
+    background: #2db36f;
+    box-shadow: 0 0 0 3px rgba(45,179,111,0.2);
+    animation: pulse 1.4s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(45,179,111,0.2); }
+    50% { box-shadow: 0 0 0 6px rgba(45,179,111,0.08); }
+  }
+
+  .voice-select {
+    border: 1px solid var(--borde);
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-family: inherit;
+    padding: 4px 10px;
+    color: var(--verde);
+    background: white;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .alert {
+    background: #fff8e1;
+    border: 1px solid #ffe082;
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    font-size: 0.82rem;
+    color: #795548;
+    margin-bottom: 1.25rem;
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="header">
+    <div class="escudo">🏫</div>
+    <h1>CEMSAD 02 Ixtapan del Oro</h1>
+    <p>Colegio de Bachilleres del Estado de México — Presentación Institucional</p>
+  </div>
+
+  <div class="body">
+
+    <div class="alert" id="alert-box">
+      ⚠️ Tu navegador no soporta síntesis de voz. Usa Google Chrome o Microsoft Edge para escuchar el audio.
+    </div>
+
+    <div class="progress-section">
+      <div class="time-row">
+        <span id="time-current">0:00</span>
+        <span id="paragraph-indicator">Párrafo 1 de 17</span>
+        <span id="time-total">—</span>
+      </div>
+      <div class="progress-bar-wrap" id="progress-wrap">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-skip" id="btn-prev" title="Párrafo anterior" onclick="prevParagraph()">⏮</button>
+      <button class="btn btn-play" id="btn-play" onclick="togglePlay()">▶</button>
+      <button class="btn btn-skip" id="btn-next" title="Siguiente párrafo" onclick="nextParagraph()">⏭</button>
+    </div>
+
+    <div class="speed-row">
+      <span class="speed-label">Velocidad:</span>
+      <button class="speed-btn" onclick="setSpeed(0.8)">0.8×</button>
+      <button class="speed-btn active" id="sp1" onclick="setSpeed(1)">1×</button>
+      <button class="speed-btn" onclick="setSpeed(1.2)">1.2×</button>
+      <button class="speed-btn" onclick="setSpeed(1.5)">1.5×</button>
+    </div>
+
+    <div class="transcript-box">
+      <p id="transcript-text">Presiona ▶ para comenzar la reproducción del texto.</p>
+    </div>
+
+    <div class="status-bar">
+      <div>
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-text">Listo</span>
+      </div>
+      <select class="voice-select" id="voice-select" onchange="changeVoice()">
+        <option>Cargando voces...</option>
+      </select>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const paragraphs = [
+  "La institución pública Colegio de Bachilleres del Estado de México, CEMSAD 02 Ixtapan del Oro, representa una gran oportunidad para los estudiantes que desean continuar con su formación académica en el nivel medio superior.",
+  "Esta escuela ofrece modalidades de estudio tanto presencial como a distancia, lo que permite que los alumnos puedan adaptar su aprendizaje a sus necesidades, ya sea asistiendo a clases de manera regular o estudiando desde casa. Gracias a esta flexibilidad, se promueve la inclusión educativa y se brinda acceso a más jóvenes que buscan superarse.",
+  "Uno de los principales pilares de la institución es su compromiso con la calidad educativa. La escuela trabaja bajo estándares que garantizan un aprendizaje significativo, enfocado no solo en adquirir conocimientos, sino también en desarrollar habilidades y valores.",
+  "Está encabezada por una dirección comprometida, liderada por la Maestra Mayra Colín, quien impulsa el desarrollo académico, la organización y el buen funcionamiento de la institución. Su liderazgo contribuye a mantener un ambiente escolar adecuado para el aprendizaje.",
+  "El personal docente es altamente capacitado, ya que cada maestro es profesional en su área de conocimiento. Todos cuentan con título y preparación académica, además de experiencia que les permite aplicar diferentes estrategias de enseñanza. Los docentes no solo enseñan contenidos, sino que también orientan a los estudiantes en su formación personal y académica.",
+  "La institución también se caracteriza por fomentar valores como la responsabilidad, la disciplina y el respeto. A través de programas institucionales de mejora, se busca fortalecer el comportamiento y la convivencia escolar, creando un ambiente positivo donde los estudiantes puedan desarrollarse de manera integral.",
+  "En cuanto a su oferta educativa, la escuela cuenta con diversas carreras técnicas que preparan a los alumnos tanto para el ámbito laboral como para continuar con estudios superiores.",
+  "Tecnologías de la Información y Comunicación: en esta área los estudiantes aprenden el uso de computadoras, software, redes e internet, desarrollando habilidades digitales necesarias en la actualidad.",
+  "Contabilidad: permite a los alumnos aprender sobre el manejo de recursos económicos, registros financieros y administración, habilidades útiles para empresas y negocios.",
+  "Traducción del idioma inglés: desarrolla la capacidad de comprender, hablar y traducir el inglés, una herramienta fundamental en el mundo actual.",
+  "Además, la institución cuenta con diversas instalaciones que apoyan tanto el aprendizaje como el bienestar de los estudiantes: jardín botánico, biofiltro ecológico, sala de computación, dirección, sala de maestros, salón de usos múltiples, cafetería, zona de deportes, estacionamiento, y sanitarios para hombres y mujeres.",
+  "Otro aspecto importante es que la institución ofrece la posibilidad de que los alumnos puedan recibir una beca, lo cual representa un gran apoyo económico. Esto ayuda a que los estudiantes continúen sus estudios sin que los problemas financieros sean un obstáculo, fomentando así la permanencia escolar.",
+  "En cuanto a los objetivos del bachillerato, la institución busca brindar una formación integral. Esto significa que no solo se enfoca en lo académico, sino también en el desarrollo de habilidades, valores y competencias.",
+  "Se pretende ofrecer una cultura general que incluya tanto las humanidades como los conocimientos técnicos, permitiendo a los estudiantes tener una visión más amplia del mundo.",
+  "Asimismo, la escuela proporciona los fundamentos necesarios para la construcción de nuevos conocimientos. Los alumnos aprenden a analizar, reflexionar y desarrollar pensamiento crítico. También adquieren métodos, técnicas y lenguajes que les serán útiles para continuar sus estudios o incorporarse al ámbito laboral.",
+  "Esta institución pública destaca por su calidad educativa, su amplia oferta de carreras técnicas, sus instalaciones adecuadas y el apoyo que brinda a los estudiantes. Todo esto contribuye a formar jóvenes preparados, responsables y capaces de enfrentar los retos del futuro.",
+  "Sin más por el momento, nos despedimos esperando que esta información sea de su interés, y con la esperanza de que más estudiantes se animen a formar parte de esta institución, aprovechando todas las oportunidades que ofrece para su desarrollo académico y personal."
+];
+
+let currentParagraph = 0;
+let isPlaying = false;
+let utterance = null;
+let voices = [];
+let selectedVoice = null;
+let speed = 1;
+let startTime = null;
+let elapsed = 0;
+let timerInterval = null;
+
+function loadVoices() {
+  voices = speechSynthesis.getVoices().filter(v =>
+    v.lang.startsWith('es')
+  );
+  if (voices.length === 0) voices = speechSynthesis.getVoices();
+
+  const sel = document.getElementById('voice-select');
+  sel.innerHTML = '';
+  voices.forEach((v, i) => {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = v.name.length > 28 ? v.name.slice(0, 26) + '…' : v.name;
+    sel.appendChild(opt);
+  });
+
+  selectedVoice = voices.find(v => v.lang === 'es-MX') ||
+                  voices.find(v => v.lang.startsWith('es')) ||
+                  voices[0];
+
+  if (selectedVoice) {
+    const idx = voices.indexOf(selectedVoice);
+    sel.value = idx;
+  }
+}
+
+window.speechSynthesis.onvoiceschanged = loadVoices;
+loadVoices();
+
+function changeVoice() {
+  const idx = document.getElementById('voice-select').value;
+  selectedVoice = voices[idx];
+}
+
+function setSpeed(s) {
+  speed = s;
+  document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  if (isPlaying) {
+    speechSynthesis.cancel();
+    speakCurrent();
+  }
+}
+
+function updateTranscript(text) {
+  document.getElementById('transcript-text').innerHTML = `<span>${text}</span>`;
+}
+
+function updateProgress() {
+  const pct = ((currentParagraph) / paragraphs.length) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('paragraph-indicator').textContent =
+    `Párrafo ${currentParagraph + 1} de ${paragraphs.length}`;
+}
+
+function setStatus(text, active) {
+  document.getElementById('status-text').textContent = text;
+  const dot = document.getElementById('status-dot');
+  dot.classList.toggle('active', active);
+}
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${s.toString().padStart(2, '0')}`;
+}
+
+function startTimer() {
+  startTime = Date.now() - elapsed * 1000;
+  timerInterval = setInterval(() => {
+    elapsed = (Date.now() - startTime) / 1000;
+    document.getElementById('time-current').textContent = formatTime(elapsed);
+  }, 500);
+}
+
+function stopTimer() {
+  clearInterval(timerInterval);
+  elapsed = startTime ? (Date.now() - startTime) / 1000 : 0;
+}
+
+function speakCurrent() {
+  if (!('speechSynthesis' in window)) {
+    document.getElementById('alert-box').style.display = 'block';
+    return;
+  }
+
+  const text = paragraphs[currentParagraph];
+  utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'es-MX';
+  utterance.rate = speed;
+  utterance.pitch = 1.05;
+  if (selectedVoice) utterance.voice = selectedVoice;
+
+  updateTranscript(text);
+  updateProgress();
+  setStatus('Reproduciendo…', true);
+  document.getElementById('btn-play').textContent = '⏸';
+
+  utterance.onend = () => {
+    currentParagraph++;
+    if (currentParagraph < paragraphs.length) {
+      speakCurrent();
+    } else {
+      isPlaying = false;
+      currentParagraph = 0;
+      stopTimer();
+      document.getElementById('btn-play').textContent = '▶';
+      document.getElementById('progress-fill').style.width = '100%';
+      setStatus('Reproducción completada ✓', false);
+      updateTranscript('✅ Presentación completa. Presiona ▶ para repetir.');
+    }
+  };
+
+  utterance.onerror = () => {
+    setStatus('Error de voz', false);
+  };
+
+  speechSynthesis.speak(utterance);
+}
+
+function togglePlay() {
+  if (!('speechSynthesis' in window)) {
+    document.getElementById('alert-box').style.display = 'block';
+    return;
+  }
+
+  if (isPlaying) {
+    speechSynthesis.cancel();
+    isPlaying = false;
+    stopTimer();
+    document.getElementById('btn-play').textContent = '▶';
+    setStatus('Pausado', false);
+  } else {
+    isPlaying = true;
+    startTimer();
+    speakCurrent();
+  }
+}
+
+function prevParagraph() {
+  speechSynthesis.cancel();
+  if (currentParagraph > 0) currentParagraph--;
+  if (isPlaying) speakCurrent();
+  else {
+    updateTranscript(paragraphs[currentParagraph]);
+    updateProgress();
+  }
+}
+
+function nextParagraph() {
+  speechSynthesis.cancel();
+  if (currentParagraph < paragraphs.length - 1) currentParagraph++;
+  if (isPlaying) speakCurrent();
+  else {
+    updateTranscript(paragraphs[currentParagraph]);
+    updateProgress();
+  }
+}
+
+updateProgress();
+</script>
+</body>
+</html>
